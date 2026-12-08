@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Notes | Countryside Stories</title>
+
+    <style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f5f2e9;
+    color: #333b2e;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    background: #f5f2e9;
+}
+
+.logo {
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #899477;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #414638;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #a17d53;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 12%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 34, 25, 0.78),
+            rgba(25, 34, 25, 0.12)
+        ),
+        url("Penglipuran.jpg") center/cover;
+
+    color: #fff;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.subtitle,
+.small-title {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a4ae91;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.hero-content > p:not(.subtitle) {
+    max-width: 440px;
+    font-size: 15px;
+    color: #e5e5dc;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: 1px solid #e5e5dc;
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #f5f2e9;
+    color: #333b2e;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.intro-text {
+    margin-top: 22px;
+    color: #77796e;
+    font-size: 15px;
+}
+
+
+/* =========================
+   EXPLORE
+========================= */
+
+.explore {
+    padding: 70px 9% 100px;
+    background: #eae9dd;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.section-heading > p {
+    max-width: 300px;
+    color: #77796e;
+    font-size: 14px;
+}
+
+.village-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.village-card {
+    text-decoration: none;
+    color: inherit;
+    background: #f8f6ef;
+    transition: transform 0.3s;
+}
+
+.village-card:hover {
+    transform: translateY(-7px);
+}
+
+.village-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 25px;
+}
+
+.card-info span {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #899477;
+}
+
+.card-info h3 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.card-info p {
+    color: #77796e;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.card-info b {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    border-bottom: 1px solid #899477;
+    padding-bottom: 4px;
+}
+
+
+/* =========================
+   ARTICLE
+========================= */
+
+.article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+    padding: 100px 10%;
+}
+
+.article.reverse .article-image {
+    order: 2;
+}
+
+.article-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.article-content h2 {
+    font-size: 39px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.article-content p:not(.small-title) {
+    color: #74776c;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.map-section {
+    padding: 100px 9%;
+    background: #eae9dd;
+}
+
+.map-heading {
+    text-align: center;
+    max-width: 550px;
+    margin: 0 auto 40px;
+}
+
+.map-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.map-heading > p:last-child {
+    color: #77796e;
+    font-size: 14px;
+}
+
+.map-container {
+    width: 100%;
+    overflow: hidden;
+    border: 8px solid #f5f2e9;
+    box-shadow: 0 10px 30px rgba(50, 55, 40, 0.08);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 0;
+}
+
+.map-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.map-links a {
+    text-decoration: none;
+    color: #46513e;
+    border: 1px solid #a4aa94;
+    padding: 10px 22px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.map-links a:hover {
+    background: #46513e;
+    color: #fff;
+}
+
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote {
+    text-align: center;
+    padding: 100px 20px;
+    background: #384535;
+    color: #f5f2e9;
+}
+
+.quote p {
+    font-size: clamp(23px, 4vw, 36px);
+    font-style: italic;
+    max-width: 700px;
+    margin: auto;
+}
+
+.quote span {
+    display: block;
+    margin-top: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b5bca9;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+footer h2 span {
+    color: #899477;
+}
+
+footer p {
+    color: #888b7e;
+    font-size: 13px;
+}
+
+.copyright {
+    margin-top: 30px;
+    font-size: 11px;
+}
+
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        padding: 20px 6%;
+    }
+
+    .village-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .article {
+        gap: 35px;
+        padding: 75px 7%;
+    }
+
+    .article-image img {
+        height: 330px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 65px 8%;
+    }
+
+    .intro {
+        padding: 75px 25px;
+    }
+
+    .explore {
+        padding: 65px 7%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .village-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .village-card img {
+        height: 230px;
+    }
+
+    .article {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 65px 8%;
+    }
+
+    .article.reverse .article-image {
+        order: 0;
+    }
+
+    .article-image img {
+        height: 270px;
+    }
+
+    .article-content h2 {
+        font-size: 32px;
+    }
+
+    .map-section {
+        padding: 70px 7%;
+    }
+
+    .map-container iframe {
+        height: 300px;
+    }
+
+    .map-links {
+        flex-direction: column;
+    }
+
+    .map-links a {
+        text-align: center;
+    }
+
+    .quote {
+        padding: 75px 25px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">rural<span>notes.</span></h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#map">Map</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                A JOURNEY TO THE COUNTRYSIDE
+            </p>
+
+            <h1>
+                Where Life Moves<br>
+                at Its Own Pace.
+            </h1>
+
+            <p>
+                Menemukan keindahan sederhana dari kehidupan
+                pedesaan, alam yang masih asri, dan cerita
+                di balik setiap desa.
+            </p>
+
+            <a href="#explore" class="hero-btn">
+                Explore Villages ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRO -->
+    <section class="intro" id="about">
+
+        <p class="small-title">A LITTLE ESCAPE</p>
+
+        <h2>More than just a place to live.</h2>
+
+        <p class="intro-text">
+            Pedesaan selalu punya cerita. Tentang pagi yang berkabut,
+            hamparan sawah yang luas, rumah-rumah sederhana, dan
+            masyarakat yang hidup berdampingan dengan alam.
+            Di sini, waktu terasa berjalan sedikit lebih lambat.
+        </p>
+
+    </section>
+
+
+    <!-- EXPLORE -->
+    <section class="explore" id="explore">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="small-title">DISCOVER INDONESIA</p>
+                <h2>Stories from the villages.</h2>
+            </div>
+
+            <p>
+                Beberapa tempat dengan pesona pedesaan
+                yang menarik untuk dijelajahi.
+            </p>
+
+        </div>
+
+
+        <div class="village-grid">
+
+            <!-- PENG LIPURAN -->
+            <a href="#penglipuran" class="village-card">
+
+                <img src="Penglipuran.jpg" alt="Desa Penglipuran">
+
+                <div class="card-info">
+                    <span>BALI, INDONESIA</span>
+                    <h3>Desa Penglipuran</h3>
+                    <p>Tradisi dan kehidupan yang tetap terjaga.</p>
+                    <b>Read story ↗</b>
+                </div>
+
+            </a>
+
+
+            <!-- WAMENA -->
+            <a href="#wamena" class="village-card">
+
+                <img src="wamena.jpg" alt="Desa Wamena">
+
+                <div class="card-info">
+                    <span>PAPUA, INDONESIA</span>
+                    <h3>Desa di Wamena</h3>
+                    <p>Keindahan alam di kaki Pegunungan Jayawijaya.</p>
+                    <b>Read story ↗</b>
+                </div>
+
+            </a>
+
+
+            <!-- SADE -->
+            <a href="#sade" class="village-card">
+
+                <img src="seda.jpg" alt="Desa Sade">
+
+                <div class="card-info">
+                    <span>LOMBOK, INDONESIA</span>
+                    <h3>Desa Sade</h3>
+                    <p>Mengenal kehidupan masyarakat adat Sasak.</p>
+                    <b>Read story ↗</b>
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARTICLE PENG LIPURAN -->
+    <section class="article" id="penglipuran">
+
+        <div class="article-image">
+            <img src="Penglipuran.jpg" alt="Desa Penglipuran">
+        </div>
+
+        <div class="article-content">
+
+            <p class="small-title">01 — BALI</p>
+
+            <h2>Desa Penglipuran</h2>
+
+            <p>
+                Terletak di Kabupaten Bangli, Bali, Desa Penglipuran
+                dikenal dengan tata ruang tradisional dan suasananya
+                yang tenang. Jalan desa yang tertata rapi diapit oleh
+                rumah-rumah tradisional dengan arsitektur khas Bali.
+            </p>
+
+            <p>
+                Masyarakatnya masih mempertahankan adat dan budaya
+                yang diwariskan dari generasi ke generasi.
+                Desa ini menjadi salah satu contoh bagaimana
+                tradisi dapat berjalan berdampingan dengan
+                kehidupan modern.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARTICLE WAMENA -->
+    <section class="article reverse" id="wamena">
+
+        <div class="article-image">
+            <img src="wamena.jpg" alt="Desa Wamena">
+        </div>
+
+        <div class="article-content">
+
+            <p class="small-title">02 — PAPUA</p>
+
+            <h2>Desa di Wamena</h2>
+
+            <p>
+                Wamena berada di kawasan Lembah Baliem,
+                Papua Pegunungan. Wilayah ini memiliki
+                pemandangan alam berupa pegunungan,
+                lembah, serta lahan pertanian yang menjadi
+                bagian dari kehidupan masyarakat setempat.
+            </p>
+
+            <p>
+                Kehidupan masyarakat di kawasan ini memiliki
+                hubungan erat dengan alam dan tradisi lokal.
+                Keindahannya bukan hanya terletak pada
+                pemandangan, tetapi juga pada kebudayaan
+                yang masih hidup.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARTICLE SADE -->
+    <section class="article" id="sade">
+
+        <div class="article-image">
+            <img src="seda.jpg" alt="Desa Sade">
+        </div>
+
+        <div class="article-content">
+
+            <p class="small-title">03 — LOMBOK</p>
+
+            <h2>Desa Sade</h2>
+
+            <p>
+                Desa Sade merupakan salah satu desa adat
+                masyarakat Sasak di Lombok, Nusa Tenggara Barat.
+                Desa ini dikenal dengan rumah tradisional
+                beratap alang-alang dan kehidupan masyarakat
+                yang masih memegang teguh kebudayaan leluhur.
+            </p>
+
+            <p>
+                Kerajinan tenun menjadi salah satu bagian penting
+                dari kehidupan masyarakatnya. Setiap kain
+                memiliki cerita dan keterampilan yang diwariskan
+                secara turun-temurun.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP -->
+    <section class="map-section" id="map">
+
+        <div class="map-heading">
+
+            <p class="small-title">
+                FIND YOUR NEXT DESTINATION
+            </p>
+
+            <h2>Somewhere on the map.</h2>
+
+            <p>
+                Setiap tempat punya cerita.
+                Temukan lokasi desa dan jelajahi
+                keindahan pedesaan Indonesia.
+            </p>
+
+        </div>
+
+
+        <div class="map-container">
+
+            <iframe
+                src="https://www.google.com/maps?q=Desa%20Penglipuran%20Bali&output=embed"
+                width="100%"
+                height="400"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+
+        <div class="map-links">
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Desa+Penglipuran+Bali" target="_blank">
+                Penglipuran ↗
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Lembah+Baliem+Wamena" target="_blank">
+                Wamena ↗
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Desa+Sade+Lombok" target="_blank">
+                Desa Sade ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+    <section class="quote">
+
+        <p>
+            "Sometimes, the simplest places hold
+            the most beautiful stories."
+        </p>
+
+        <span>— NOTES FROM THE COUNTRYSIDE</span>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>rural<span>notes.</span></h2>
+
+        <p>Collecting stories from quiet places.</p>
+
+        <p class="copyright">
+            © 2026 Rural Notes. Made with care.
+        </p>
+
+    </footer>
+
+</body>
+</html>
